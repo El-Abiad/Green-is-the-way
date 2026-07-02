@@ -1,0 +1,27 @@
+# Minimal green Starship config
+
+format = """
+$directory$git_branch$git_status$java$line_break$character"""
+
+[directory]
+style = "bold green"
+truncation_length = 10
+truncate_to_repo = true
+
+[git_branch]
+symbol = " "
+style = "green dimmed"
+format = "[ $branch]($style) "
+
+[git_status]
+style = "yellow"
+format = '([$all_status$ahead_behind]($style) )'
+conflicted = "!"
+modified = "~"
+untracked = "?"
+ahead = "⇡$count"
+behind = "⇣$count"
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"

@@ -1,0 +1,56 @@
+* {
+    bg: #000000;
+    fg: #6DB33F;
+    fg-alt: #4A8A2A;
+
+    background-color: @bg;
+    text-color: @fg;
+}
+
+window {
+    width: 35%;
+    border: 2px;
+    border-color: @fg;
+    background-color: @bg;
+}
+
+mainbox {
+    children: [inputbar, listview];
+}
+
+inputbar {
+    padding: 8px;
+    border: 0;
+    background-color: @bg;
+    text-color: @fg;
+}
+
+prompt {
+    enabled: false;
+}
+
+entry {
+    placeholder: "Run...";
+    text-color: @fg;
+}
+
+listview {
+    lines: 8;
+    border: 0;
+    background-color: @bg;
+}
+
+element {
+    padding: 4px;
+    background-color: @bg;
+    text-color: @fg-alt;
+}
+
+element selected {
+    background-color: @fg;
+    text-color: #000000;
+}
+
+scrollbar {
+    enabled: false;
+}

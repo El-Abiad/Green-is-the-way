@@ -1,0 +1,111 @@
+
+set $mod Mod4
+font pango:monospace 14
+
+exec --no-startup-id dex --autostart --environment i3
+exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
+exec --no-startup-id nm-applet
+exec --no-startup-id picom --backend glx --vsync
+exec --no-startup-id feh --bg-fill ~/Downloads/spring.png
+exec_always --no-startup-id setxkbmap -layout us,ara,es -option grp:alt_shift_toggle
+bindsym XF86AudioRaiseVolume exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
+bindsym XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+
+floating_modifier $mod
+tiling_drag modifier titlebar
+
+
+
+bindsym Print exec --no-startup-id spectacle -r
+bindsym $mod+Return exec kitty
+bindsym $mod+q kill
+bindsym $mod+l exec i3lock
+bindsym $mod+d exec --no-startup-id rofi -show drun
+bindsym $mod+e exec thunar
+bindsym $mod+b exec firefox
+bindsym $mod+i exec --no-startup-id ~/.local/share/JetBrains/Toolbox/scripts/idea
+bindsym $mod+c exec code
+
+
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+bindsym $mod+h split h
+bindsym $mod+v split v
+
+bindsym $mod+f fullscreen toggle
+
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+bindsym $mod+a focus parent
+
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+set $ws6 "6"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+set $ws10 "10"
+
+bindsym $mod+1 workspace number $ws1
+bindsym $mod+2 workspace number $ws2
+bindsym $mod+3 workspace number $ws3
+bindsym $mod+4 workspace number $ws4
+bindsym $mod+5 workspace number $ws5
+bindsym $mod+6 workspace number $ws6
+bindsym $mod+7 workspace number $ws7
+bindsym $mod+8 workspace number $ws8
+bindsym $mod+9 workspace number $ws9
+bindsym $mod+0 workspace number $ws10
+
+bindsym $mod+Shift+1 move container to workspace number $ws1
+bindsym $mod+Shift+2 move container to workspace number $ws2
+bindsym $mod+Shift+3 move container to workspace number $ws3
+bindsym $mod+Shift+4 move container to workspace number $ws4
+bindsym $mod+Shift+5 move container to workspace number $ws5
+bindsym $mod+Shift+6 move container to workspace number $ws6
+bindsym $mod+Shift+7 move container to workspace number $ws7
+bindsym $mod+Shift+8 move container to workspace number $ws8
+bindsym $mod+Shift+9 move container to workspace number $ws9
+bindsym $mod+Shift+0 move container to workspace number $ws10
+
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r restart
+bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -B 'Yes, exit i3' 'i3-msg exit'"
+
+gaps inner 5
+gaps outer 5
+
+bindsym $mod+r mode "resize"
+
+# Window colors
+client.focused          #6DB33F #6DB33F #FFFFFF #6DB33F #6DB33F
+client.unfocused        #111111 #111111 #4A8A2A #111111 #111111
+client.focused_inactive #1A1A1A #1A1A1A #6DB33F #1A1A1A #1A1A1A
+client.urgent           #65FF00 #65FF00 #000000 #65FF00 #65FF00
+
+bar {
+    status_command i3status -c ~/.config/i3status/config
+
+    colors {
+        background #000000
+        statusline #65FF00
+        separator  #4A8A2A
+
+        focused_workspace  #65FF00 #65FF00 #000000
+        active_workspace   #4A8A2A #1A1A1A #65FF00
+        inactive_workspace #111111 #111111 #4A8A2A
+        urgent_workspace   #65FF00 #65FF00 #000000
+    }
+}
